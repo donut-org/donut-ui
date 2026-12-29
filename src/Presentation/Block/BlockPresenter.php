@@ -425,9 +425,7 @@ final class BlockPresenter extends Presenter
 			? $this->getHttpRequest()->getPost()
 			: [];
 
-		// getPost() without an argument returns an array, but its return type
-		// is mixed — is_array() narrows the type here for PHPStan.
-		if (\is_array($post) && $post !== []) {
+		if ($post !== []) {
 			return [
 				'args' => self::nestedIndexes($post['args'] ?? []),
 				'inputs' => self::indexes($post['inputs'] ?? []),

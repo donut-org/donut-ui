@@ -92,7 +92,7 @@ FileSystem::write($step . '/workflows/w.json', \json_encode([
 Assert::contains('<th scope=col>Block input</th>', $stepHtml);
 
 // the literal {%key%} in the header — Latte can only output it via {='…'}
-Assert::contains('&#123;%key%}', $stepHtml);
+Assert::contains('{%key%}</code></th>', $stepHtml);
 
 // The in table has no add/delete buttons: its rows are the block's, not the
 // user's. The name of the input is text in the first column, and the field
